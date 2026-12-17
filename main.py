@@ -1,17 +1,22 @@
-"""Entry for make.fun bounty u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9."""
-import os
+"""Grandma job explanation: one sentence, at most 25 words."""
+import pathlib
 
-ENTRY = "Grandma, I'm a data analyst: I count how many people bought socks, then tell the shop which socks to hide near the till."
+LINE = (
+    "Grandma, I'm a data analyst: I count who bought which socks, "
+    "then tell the shop which ones to park beside the till."
+)
 
 
-def main():
-    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
-    assert ENTRY.strip()
-    out = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
-    print(ENTRY)
+def main() -> None:
+    words = LINE.split()
+    # One sentence only: grandma should not need a second read.
+    assert LINE.count(".") == 1
+    assert len(words) <= 25, len(words)
+    assert 1 <= len(LINE) <= 200
+    out = pathlib.Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8")
+    print(LINE)
 
 
 if __name__ == "__main__":
